@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>3D Kıvrımlı Elektrik Alan - WebAR</title>
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://unpkg.com/aframe-curve-component/dist/aframe-curve-component.min.js"></script>
+  </head>
+  <body style="margin: 0px; overflow: hidden;">
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      
+      <a-marker type="preset" preset="hiro">
+        <a-entity position="-1 0.5 0">
+          <a-sphere radius="0.15" color="red"></a-sphere>
+          <a-text value="+" align="center" position="0 0 0.18" color="white" scale="0.6 0.6 0.6"></a-text>
+        </a-entity>
+
+        <a-entity position="1 0.5 0">
+          <a-sphere radius="0.15" color="red"></a-sphere>
+          <a-text value="+" align="center" position="0 0 0.18" color="white" scale="0.6 0.6 0.6"></a-text>
+        </a-entity>
+
+        <a-curve id="ustSol">
+          <a-curve-point position="-1 0.5 0"></a-curve-point>
+          <a-curve-point position="-0.4 1 0"></a-curve-point>
+          <a-curve-point position="-0.2 2.5 0"></a-curve-point>
+        </a-curve>
+        <a-draw-curve curveref="#ustSol" material="color: white; shader: flat;"></a-draw-curve>
+        <a-cone position="-0.2 2.5 0" rotation="0 0 10" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+
+        <a-curve id="ustSag">
+          <a-curve-point position="1 0.5 0"></a-curve-point>
+          <a-curve-point position="0.4 1 0"></a-curve-point>
+          <a-curve-point position="0.2 2.5 0"></a-curve-point>
+        </a-curve>
+        <a-draw-curve curveref="#ustSag" material="color: white; shader: flat;"></a-draw-curve>
+        <a-cone position="0.2 2.5 0" rotation="0 0 -10" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+
+        <a-curve id="altSol">
+          <a-curve-point position="-1 0.5 0"></a-curve-point>
+          <a-curve-point position="-0.4 0 0"></a-curve-point>
+          <a-curve-point position="-0.2 -1.5 0"></a-curve-point>
+        </a-curve>
+        <a-draw-curve curveref="#altSol" material="color: white; shader: flat;"></a-draw-curve>
+        <a-cone position="-0.2 -1.5 0" rotation="0 0 170" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+
+        <a-curve id="altSag">
+          <a-curve-point position="1 0.5 0"></a-curve-point>
+          <a-curve-point position="0.4 0 0"></a-curve-point>
+          <a-curve-point position="0.2 -1.5 0"></a-curve-point>
+        </a-curve>
+        <a-draw-curve curveref="#altSag" material="color: white; shader: flat;"></a-draw-curve>
+        <a-cone position="0.2 -1.5 0" rotation="0 0 -170" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+
+        <a-entity position="-1 0.5 0" rotation="0 0 90">
+          <a-cylinder radius="0.01" height="0.8" color="white" position="0 0.5 0"></a-cylinder>
+          <a-cone position="0 0.9 0" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+        </a-entity>
+        <a-entity position="1 0.5 0" rotation="0 0 -90">
+          <a-cylinder radius="0.01" height="0.8" color="white" position="0 0.5 0"></a-cylinder>
+          <a-cone position="0 0.9 0" radius-bottom="0.04" height="0.12" color="white"></a-cone>
+        </a-entity>
+
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
